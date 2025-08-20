@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: customer-tracker-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: customer-tracker-db
+          property: connectionString
+
+databases:
+  - name: customer-tracker-db
+    databaseName: customer_tracker
+    user: customer_tracker_user
+    plan: free
